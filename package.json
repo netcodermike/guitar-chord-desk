@@ -1,0 +1,16 @@
+{
+  "name": "guitar-chord-desk",
+  "productName": "Guitar Chord Desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
+  "main": "main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "test": "electron . --verify --disable-gpu"
+  },
+  "devDependencies": {
+    "electron": "45.3.0"
+  }
+}
