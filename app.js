@@ -159,9 +159,20 @@ function readExport() {
   })
 }
 
+async function saveArtwork(filename, bytes) {
+  if (window.desktop) return window.desktop.save(filename, bytes)
+  const url = URL.createObjectURL(new Blob([bytes], { type: format === 'txt' ? 'text/plain;charset=utf-8' : 'image/png' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return true
+}
+
 const save = button('Export PNG', async () => {
   const exported = await readExport()
-  if (await window.desktop.save(`${project.slug}.${format}`, exported)) status('Export saved.')
+  if (await saveArtwork(`${project.slug}.${format}`, exported)) status(window.desktop ? 'Export saved.' : 'Download started.')
 }, select('actions'), true)
 exportAs(() => canvas)
 const test = mount({ canvas, context, controls, button, group, range, choice, color, photo, pointer, status, detail,

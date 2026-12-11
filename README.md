@@ -1,8 +1,8 @@
 # Guitar Chord Desk
 
-Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.
+Explore major, minor, dominant seventh, major seventh, and minor seventh chords with open and movable voicings, note labels, synthesized playback, and text export.
 
-![Guitar Chord Desk running in Electron](docs/demo.webp)
+![Guitar Chord Desk showing a seventh-chord voicing](docs/demo.webp)
 
 ## Run locally
 
@@ -17,7 +17,7 @@ The first command installs the locked dependencies. The second opens the desktop
 
 ## Use the app
 
-Choose any chromatic root, a chord quality, and a voicing. Lowest position uses a common open form when available. E and A shapes transpose their underlying form up the neck. Press Play chord to hear a synthesized strum, or export fret numbers from low E to high E as text.
+Choose any chromatic root, a chord quality, and a voicing. Lowest position uses a common open form when available. E and A shapes transpose their underlying form up the neck. Choose a downstroke, upstroke, or slower arpeggio for playback. Export fret numbers from low E to high E as text, including from the browser edition.
 
 The app uses standard E–A–D–G–B–E tuning. Pitch labels use a single spelling per chromatic pitch. Audio is synthesized.
 
@@ -32,6 +32,7 @@ The app uses standard E–A–D–G–B–E tuning. Pitch labels use a single sp
 
 ```sh
 npm test
+node --test tool.test.js
 ```
 
 The test starts an offscreen Electron window, changes a real editor control, verifies the resulting artwork, and checks the encoded export. On a headless Linux host with Xvfb, use `xvfb-run -a npm test`.
